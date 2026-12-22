@@ -1,2 +1,0 @@
-# Manim Community с поддержкой Typst и MathTypst.
-manim[typst]==0.22.1
