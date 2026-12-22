@@ -1,0 +1,7 @@
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.12
+  - manim=0.22.1
+  - typst-py=0.15.1
