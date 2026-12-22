@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+
+# Прогреваем LaTeX и шрифты один раз при сборке образа Binder.
+cd "$(dirname "$0")"
+media_dir="$(mktemp -d)"
+trap 'rm -rf -- "$media_dir"' EXIT
+
+if ! manim -ql -s -v WARNING --media_dir "$media_dir" test_scene.py LatexCheck; then
+    # Служебный прогрев не должен блокировать запуск курса.
+    echo "Warning: LaTeX font warm-up failed; first-use font logs may appear." >&2
+fi
